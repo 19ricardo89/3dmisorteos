@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Test Gemini Model (multipart)</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:#0b0f19;color:#e5e7eb;padding:24px}
+    fieldset{border:1px solid #334155;border-radius:12px;padding:16px;max-width:640px}
+    input,select,button{padding:8px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#e5e7eb}
+    label{display:block;margin-top:12px;margin-bottom:6px}
+    pre{white-space:pre-wrap;background:#0f172a;border:1px solid #334155;padding:12px;border-radius:8px}
+  </style>
+</head>
+<body>
+  <h1>Test Gemini (v1beta) con imagen real</h1>
+  <form id="f" method="post" enctype="multipart/form-data" action="/api/test_model_generate.php?mode=multimodal">
+    <fieldset>
+      <label>Modelo (tal cual lo devuelve /api/list_gemini_models.php → name):</label>
+      <input name="model" id="model" value="models/gemini-2.5-flash" style="width:100%" />
+
+      <label>Imagen (usa un screenshot real del sorteo):</label>
+      <input type="file" name="imagen" accept="image/*" required />
+
+      <div style="margin-top:12px">
+        <button type="submit">Probar</button>
+      </div>
+    </fieldset>
+  </form>
+
+  <h2>Respuesta</h2>
+  <pre id="out">—</pre>
+
+  <script>
+    const form = document.getElementById('f');
+    const out  = document.getElementById('out');
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const model = document.getElementById('model').value.trim();
+      const fd = new FormData(form);
+      const url = `/api/test_model_generate.php?mode=multimodal&model=${encodeURIComponent(model.startsWith('models/')?model:('models/'+model))}`;
+      const res = await fetch(url, { method:'POST', body:fd });
+      const txt = await res.text();
+      try { out.textContent = JSON.stringify(JSON.parse(txt), null, 2); }
+      catch { out.textContent = txt; }
+    });
+  </script>
+</body>
+</html>

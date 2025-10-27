@@ -1,0 +1,15 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: unless-stopped
+    ports:
+      - "11435:11434"              # seguimos con 11435 para evitar choque
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+    volumes:
+      - ollama:/root/.ollama
+      - ./init.sh:/init.sh
+    gpus: all
+    entrypoint: ["/bin/sh","/init.sh"]
+

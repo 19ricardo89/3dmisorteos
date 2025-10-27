@@ -1,0 +1,95 @@
+/* assets/modulo_ia_v4/estilo_vista_previa.css */
+
+/*
+ * Estilos para el modal de edición VistaPrevia_v3
+ * Paleta de colores: Verde (éxito, validación), Rojo (peligro, eliminar)
+*/
+
+/* Contenedor principal del modal */
+#vista-previa-v3 {
+    z-index: 200; /* Asegura que esté por encima de otros elementos */
+}
+
+/* Tarjeta de contenido del modal */
+#vista-previa-v3-content {
+    background-color: #f0fff4; /* Un verde muy pálido, casi blanco */
+    border: 3px solid #2f855a; /* Borde verde oscuro y sólido */
+    color: #2c523b; /* Color de texto principal (verde oscuro) */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+    transform: scale(0.95); /* Efecto de escala inicial */
+    opacity: 0;
+}
+
+/* Animación para cuando el modal se hace visible */
+#vista-previa-v3.is-visible #vista-previa-v3-content {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* Título del modal */
+#vista-previa-v3 h2 {
+    font-family: 'Chewy', cursive;
+    color: #2f855a; /* Verde oscuro para el título principal */
+}
+
+/* Estilos para los labels del formulario */
+#vista-previa-form label {
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #38a169; /* Un verde más brillante para los labels */
+}
+
+/* Estilos para los inputs, textareas y selects del formulario */
+#vista-previa-form input,
+#vista-previa-form textarea,
+#vista-previa-form select {
+    background-color: #ffffff;
+    border: 2px solid #9ae6b4; /* Borde verde claro */
+    border-radius: 8px;
+    padding: 0.75rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#vista-previa-form input:focus,
+#vista-previa-form textarea:focus,
+#vista-previa-form select:focus {
+    outline: none;
+    border-color: #38a169; /* Borde más oscuro al enfocar */
+    box-shadow: 0 0 0 3px rgba(72, 187, 120, 0.3); /* Sombra de enfoque verde */
+}
+
+/* Botón principal de Guardar */
+#save-sorteo-btn {
+    background-color: #38a169; /* Verde principal */
+    font-family: 'Chewy', cursive;
+    letter-spacing: 1px;
+}
+#save-sorteo-btn:hover {
+    background-color: #2f855a; /* Verde más oscuro al pasar el ratón */
+}
+
+/* Botón secundario de Descartar */
+#delete-sorteo-btn {
+    background-color: #e53e3e; /* Rojo para la acción de eliminar */
+    font-family: 'Chewy', cursive;
+}
+#delete-sorteo-btn:hover {
+    background-color: #c53030; /* Rojo más oscuro */
+}
+
+/* Controles del modo automático */
+#auto-mode-controls {
+    background-color: #2f855a;
+    border: 2px solid white;
+}
+
+#countdown-display {
+    background-color: #f0fff4;
+    color: #2f855a;
+    font-family: 'Chewy', cursive;
+}
+
+#pause-countdown-btn, #play-countdown-btn {
+    color: #f0fff4;
+}
